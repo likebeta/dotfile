@@ -20,3 +20,5 @@
 	safecrlf = true
 	autocrlf = false
 	quotepath = false
+[credential]
+        helper = store
