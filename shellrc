@@ -1,0 +1,24 @@
+
+alias vi='vim'
+alias ll='ls -lFh'
+alias la='ls -AlFh'
+alias grep='grep --color=auto'
+
+case "$OSTYPE" in
+    darwin*)
+        export CLICOLOR=1
+        export LANG="${LANG:-en_US.UTF-8}"
+        ;;
+esac
+
+if [ -f /etc/redhat-release ]; then
+    export TERM=xterm-256color
+fi
+
+if [ -n "${ZSH_VERSION:-}" ]; then
+    PS1='[%n@%m %1~]%# '
+else
+    # Debian's login profile may have sourced .bashrc already.
+    dotfile_bashrc_loaded=1
+    PS1='[\u@\h \W]\$ '
+fi
